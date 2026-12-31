@@ -11,3 +11,14 @@ public/status-*.tmp
 raw/
 logs/
 local/
+
+internal/status.json
+internal/status-*.tmp
+private-runtime/
+
+# Local-only generated map copy and private runtime files
+preview/roads.json
+internal/bin/
+internal/*.exe
+internal/*.dll
+internal/build/

@@ -1,0 +1,4 @@
+<RESTFahrzeugStatus xmlns="http://schemas.datacontract.org/2004/07/ELIS.ELISWCF"><Fahrzeugstatus>
+<WCFFahrzeugStatus><FahrzeugName>Florian</FahrzeugName><LFKStatus>0</LFKStatus><LFKStatusTime>2026-01-01T09:30:10.1234567+01:00</LFKStatusTime><ImDienst>false</ImDienst><StatusFunkUID>PRIVATE-ID</StatusFunkUID><LFKLatitude>PRIVATE</LFKLatitude><StatusInfo>PRIVATE</StatusInfo></WCFFahrzeugStatus>
+<WCFFahrzeugStatus><FahrzeugName>RLFA</FahrzeugName><LFKStatus>FW</LFKStatus><LFKStatusTime>2026-01-01T09:40:00</LFKStatusTime></WCFFahrzeugStatus>
+</Fahrzeugstatus></RESTFahrzeugStatus>

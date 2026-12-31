@@ -1,0 +1,118 @@
+{
+  "alarmiert": {
+    "version": 1,
+    "state": "active",
+    "checkedAt": "2026-01-01T10:00:00+01:00",
+    "incidents": [
+      {
+        "keyword": "TECHNISCHER EINSATZ – TESTDATEN",
+        "startedAt": "2026-01-01T09:45:00+01:00",
+        "vehicles": [
+          "RLFA",
+          "KDO",
+          "KLF-A"
+        ],
+        "incidentStatus": "Alarmiert",
+        "alarmLevel": 1,
+        "vehicleStatuses": [
+          {
+            "vehicle": "RLFA",
+            "code": "FW",
+            "reportedAt": "2025-12-20T08:13:00+01:00"
+          },
+          {
+            "vehicle": "KDO",
+            "code": "FW",
+            "reportedAt": "2026-01-01T09:46:00+01:00"
+          },
+          {
+            "vehicle": "KLF-A",
+            "code": null,
+            "reportedAt": null
+          }
+        ],
+        "location": "Musterweg 1 · Testort",
+        "caller": "Testperson · keine echte Rufnummer",
+        "information": "Synthetische Einsatzinformation für die interne Vorschau.",
+        "coordinates": {
+          "latitude": 48.0,
+          "longitude": 14.5
+        }
+      }
+    ],
+    "florianStation": {
+      "state": "vacant",
+      "code": "0",
+      "reportedAt": "2026-01-01T09:30:10+01:00"
+    }
+  },
+  "ausgerueckt": {
+    "version": 1,
+    "state": "active",
+    "checkedAt": "2026-01-01T10:00:00+01:00",
+    "incidents": [
+      {
+        "keyword": "TECHNISCHER EINSATZ – TESTDATEN",
+        "startedAt": "2026-01-01T09:45:00+01:00",
+        "vehicles": [
+          "RLFA",
+          "KDO",
+          "KLF-A"
+        ],
+        "incidentStatus": "Ausgerückt",
+        "alarmLevel": 1,
+        "vehicleStatuses": [
+          {
+            "vehicle": "RLFA",
+            "code": "FW",
+            "reportedAt": "2025-12-20T08:13:00+01:00"
+          },
+          {
+            "vehicle": "KDO",
+            "code": "FW",
+            "reportedAt": "2026-01-01T09:46:00+01:00"
+          },
+          {
+            "vehicle": "KLF-A",
+            "code": null,
+            "reportedAt": null
+          }
+        ],
+        "location": "Musterweg 1 · Testort",
+        "caller": "Testperson · keine echte Rufnummer",
+        "information": "Synthetische Einsatzinformation für die interne Vorschau.",
+        "coordinates": {
+          "latitude": 48.0,
+          "longitude": 14.5
+        }
+      }
+    ],
+    "florianStation": {
+      "state": "vacant",
+      "code": "0",
+      "reportedAt": "2026-01-01T09:30:10+01:00"
+    }
+  },
+  "idle": {
+    "version": 1,
+    "state": "idle",
+    "checkedAt": "2026-01-01T10:00:00+01:00",
+    "incidents": [],
+    "florianStation": {
+      "state": "vacant",
+      "code": "0",
+      "reportedAt": "2026-01-01T09:30:10+01:00"
+    }
+  },
+  "unavailable": {
+    "version": 1,
+    "state": "unavailable",
+    "checkedAt": "2026-01-01T10:00:00+01:00",
+    "incidents": [],
+    "florianStation": {
+      "state": "unknown",
+      "code": null,
+      "reportedAt": null
+    }
+  }
+}

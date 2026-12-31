@@ -1,14 +1,35 @@
 {
   "version": 1,
   "state": "active",
-  "checkedAt": "2026-12-31T05:46:00.0000000+00:00",
+  "checkedAt": "2026-01-02T05:46:00.0000000+00:00",
   "incidents": [
     {
       "keyword": "! MANUELLER ALARM - ELIS !",
-      "startedAt": "2026-12-31T06:41:12+01:00",
+      "startedAt": "2026-01-02T06:41:12+01:00",
       "vehicles": [
         "RLFA"
-      ]
+      ],
+      "incidentStatus": "Alarmiert",
+      "alarmLevel": 1,
+      "vehicleStatuses": [
+        {
+          "vehicle": "RLFA",
+          "code": "FW",
+          "reportedAt": "2026-01-01T10:15:20+01:00"
+        }
+      ],
+      "location": "NICHT VEROEFFENTLICHEN - MUSTERADRESSE",
+      "caller": "MUSTERANRUFER",
+      "information": "MUSTERINFO",
+      "coordinates": {
+        "latitude": 48.0,
+        "longitude": 14.5
+      }
     }
-  ]
+  ],
+  "florianStation": {
+    "state": "vacant",
+    "code": "0",
+    "reportedAt": "2026-01-01T09:30:10+01:00"
+  }
 }

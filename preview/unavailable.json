@@ -1,6 +1,11 @@
 {
   "version": 1,
   "state": "unavailable",
-  "checkedAt": "2026-12-31T06:43:38.6859970+00:00",
-  "incidents": []
+  "checkedAt": "2026-01-02T05:46:00.0000000+00:00",
+  "incidents": [],
+  "florianStation": {
+    "state": "unknown",
+    "code": null,
+    "reportedAt": null
+  }
 }
