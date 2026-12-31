@@ -1,0 +1,6 @@
+<RESTEinsatzdaten xmlns="http://schemas.datacontract.org/2004/07/ELIS.ELISWCF" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Einsatzdaten><WCFEinsatzdaten>
+<Adresse>NICHT VEROEFFENTLICHEN - MUSTERADRESSE</Adresse><Alarmierungen xmlns:a="http://schemas.datacontract.org/2004/07/ELIS.ELISWCF.ApDataContracts"><a:WCFFeuerwehr><a:KdtKontakt><a:Name>PRIVAT</a:Name><a:Strasse>PRIVAT</a:Strasse></a:KdtKontakt></a:WCFFeuerwehr></Alarmierungen>
+<DatenQuelle>Manuell</DatenQuelle><Einsatzgrund>! MANUELLER ALARM - ELIS !</Einsatzgrund><Erhalten>2026-12-31T06:41:12</Erhalten><Erledigt>2001-01-01T00:00:00</Erledigt>
+<Fahrzeuge xmlns:a="http://schemas.datacontract.org/2004/07/ELIS.ELISWCF.ApDataContracts"><a:WCFFahrzeug><a:Bezeichnung>RLFA</a:Bezeichnung><a:LFKLatitude>PRIVATE</a:LFKLatitude></a:WCFFahrzeug></Fahrzeuge>
+<FahrzeugeAlle xmlns:a="http://schemas.datacontract.org/2004/07/ELIS.ELISWCF.ApDataContracts"><a:WCFFahrzeug><a:Bezeichnung>KDO</a:Bezeichnung></a:WCFFahrzeug></FahrzeugeAlle>
+</WCFEinsatzdaten></Einsatzdaten></RESTEinsatzdaten>

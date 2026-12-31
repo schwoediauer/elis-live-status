@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "state": "active",
+  "checkedAt": "2026-12-31T05:46:00.0000000+00:00",
+  "incidents": [
+    {
+      "keyword": "! MANUELLER ALARM - ELIS !",
+      "startedAt": "2026-12-31T06:41:12+01:00",
+      "vehicles": [
+        "RLFA"
+      ]
+    }
+  ]
+}

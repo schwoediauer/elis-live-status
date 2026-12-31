@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Live-Einsatzstatus | FF Kleinraming</title><style>:root{color-scheme:light;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#161b22;background:#f4f5f7;line-height:1.55} *{box-sizing:border-box} body{margin:0} header{background:#a91218;border-bottom:5px solid #7e0b0f;color:#fff;padding:1.1rem max(1.25rem,calc((100vw - 760px)/2))} header p{margin:0;font-size:.73rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase;opacity:.92} header h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.15;margin:.3rem 0 .1rem} main{max-width:760px;margin:2.4rem auto;padding:0 1.25rem} .eyebrow{font-size:.77rem;letter-spacing:.13em;font-weight:750;color:#5a616c;margin:0 0 .9rem;text-transform:uppercase} .card{background:white;border:1px solid #dfe0e3;border-top:6px solid #858b92;border-radius:12px;padding:clamp(1.1rem,4vw,2rem);box-shadow:0 9px 26px #16202c0c} .card[data-state=active]{border-top-color:#bd2026}.card[data-state=idle]{border-top-color:#19834f}.badge{display:inline-flex;align-items:center;gap:.45rem;background:#edf0f3;color:#4c5560;font-weight:750;font-size:.82rem;padding:.3rem .6rem;border-radius:5px}.badge:before{content:'';width:.7rem;height:.7rem;border-radius:50%;background:#858b92}.card[data-state=active] .badge{background:#fff0f0;color:#a71118}.card[data-state=active] .badge:before{background:#bd2026}.card[data-state=idle] .badge{background:#e5f5ec;color:#12663d}.card[data-state=idle] .badge:before{background:#19834f} h2{font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;margin:.8rem 0 .6rem} .detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0 0;padding-top:1rem;border-top:1px solid #e4e6e9}.detail div{min-width:0}.detail span{display:block;color:#656d78;font-size:.81rem;font-weight:650}.detail strong{display:block;font-size:1.05rem;overflow-wrap:anywhere}.incident+.incident{border-top:1px solid #ddd;margin-top:1.5rem;padding-top:1.5rem}.meta{font-size:.82rem;color:#656d78;margin:1rem 0}.notice{font-size:.87rem;color:#545b65;border-top:1px solid #d7dbe0;padding-top:1rem;margin-top:1.5rem} a{color:#a91218;font-weight:700} .controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.3rem}.controls button{font:inherit;font-size:.83rem;font-weight:650;border:1px solid #bcc2c9;background:white;border-radius:5px;padding:.5rem .7rem;cursor:pointer}.controls button[aria-pressed=true]{background:#161b22;color:white;border-color:#161b22}.demo{background:#fff5d8;color:#654607;border-bottom:1px solid #e1cc91;text-align:center;font-size:.8rem;padding:.4rem;font-weight:700}@media(max-width:420px){main{margin:1.5rem auto}.detail{grid-template-columns:1fr;gap:.75rem}}
+</style></head>
+<body data-demo><div class="demo">VORSCHAU · Testdaten · nicht öffentlich</div><header><p>Freiwillige Feuerwehr</p><h1>Kleinraming</h1></header><main><p class="eyebrow">Aktueller Einsatzstatus</p>
+<div class="controls"><button data-demo-state="active" aria-pressed="true">Testeinsatz</button><button data-demo-state="idle" aria-pressed="false">Kein Einsatz</button><button data-demo-state="unavailable" aria-pressed="false">Schnittstelle nicht verfügbar</button></div><section class="card" data-state="unavailable" aria-live="polite" aria-atomic="true" id="status-card"><span class="badge" id="status-badge">Status nicht verfügbar</span><div id="incident-list"><h2>Keine aktuelle Statusinformation</h2><p>Die Verbindung zu ELIS wird geprüft.</p></div></section>
+<p id="status-meta" class="meta">Stand: noch nicht verfügbar</p><p class="notice">Automatische Statusinformation der FF Kleinraming. Keine Einsatzadresse, Standort- oder Personendaten. Bei einem Notfall wähle <strong>122</strong>.</p><p><a href="https://www.ff-kleinraming.at/">Zur Website der FF Kleinraming →</a></p></main><script>'use strict';
+const card = document.getElementById('status-card');
+const badge = document.getElementById('status-badge');
+const list = document.getElementById('incident-list');
+const meta = document.getElementById('status-meta');
+const formats = new Intl.DateTimeFormat('de-AT', {timeZone:'Europe/Vienna',dateStyle:'medium',timeStyle:'short'});
+const formatDate = val => formats.format(new Date(val)) + ' Uhr';
+const permittedVehicles = new Set(['RLFA','KLF-A','KDO']);
+function el(tag, text, cls) { const i = document.createElement(tag); if (text) i.textContent=text; if (cls) i.className=cls; return i; }
+function detail(label,value){const d=el('div'); d.append(el('span',label),el('strong',value));return d}
+function renderStatus(data,demo=false) {
+  let checked=Date.parse(data?.checkedAt||'');
+  let fresh=Number.isFinite(checked)&&(demo||Math.abs(Date.now()-checked)<120000);
+  let state=fresh&&data?.version===1&&Array.isArray(data?.incidents)&&['idle','active','unavailable'].includes(data.state)?data.state:'unavailable';
+  if(state==='active'&&(!data.incidents.length||data.incidents.length>50))state='unavailable';
+  if(state==='idle'&&data.incidents.length)state='unavailable';
+  card.dataset.state=state;
+  list.replaceChildren();
+  if(state==='active'){
+    badge.textContent='Im Einsatz';
+    for(const incident of data.incidents){
+      const section=el('article','','incident');
+      section.append(el('h2',typeof incident.keyword==='string'&&incident.keyword.length<=100?incident.keyword:'Feuerwehreinsatz'));
+      const details=el('div','','detail');
+      const started=Date.parse(incident.startedAt||'');
+      const vehicles=Array.isArray(incident.vehicles)?[...new Set(incident.vehicles.filter(x=>permittedVehicles.has(x)))]:[];
+      details.append(detail('Einsatzbeginn',Number.isFinite(started)?formatDate(started):'Nicht verfügbar'),detail('Zugeordnete Fahrzeuge',vehicles.length?vehicles.join(', '):'Keine Angabe'));
+      section.append(details);list.append(section)
+    }
+  } else if(state==='idle'){
+    badge.textContent='Kein Einsatz';list.append(el('h2','Derzeit kein laufender Einsatz'),el('p','Derzeit liegt keine veröffentlichbare laufende Einsatzmeldung vor.'));
+  }else{
+    badge.textContent='Status nicht verfügbar';list.append(el('h2','Keine aktuelle Statusinformation'),el('p','Die Daten können momentan nicht zuverlässig abgerufen werden.'));
+  }
+  meta.textContent=fresh?'Letzte Aktualisierung: '+formatDate(checked):'Keine aktuelle Statusinformation';
+}
+let busy=false;
+async function refresh(){if(busy)return;busy=true;try{const res=await fetch('status.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(4000)});if(!res.ok)throw Error();renderStatus(await res.json());}catch{renderStatus(null)}finally{busy=false}}
+if(!document.body.hasAttribute('data-demo')){refresh();setInterval(refresh,30000);}
+
+const demoData={"active": {"version": 1, "state": "active", "checkedAt": "2026-12-31T05:46:00.0000000+00:00", "incidents": [{"keyword": "! MANUELLER ALARM - ELIS !", "startedAt": "2026-12-31T06:41:12+01:00", "vehicles": ["RLFA"]}]}, "idle": {"version": 1, "state": "idle", "checkedAt": "2026-12-31T05:46:00.0000000+00:00", "incidents": []}, "unavailable": {"version": 1, "state": "unavailable", "checkedAt": "2026-12-31T05:50:19.3347710+00:00", "incidents": []}};
+function show(s){document.querySelectorAll("[data-demo-state]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demoState===s)));renderStatus(demoData[s],true)}
+document.querySelectorAll("[data-demo-state]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.demoState)));show("active");</script></body></html>

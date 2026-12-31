@@ -1,0 +1,13 @@
+.DS_Store
+public/status.json
+public/status-*.tmp
+*.zip
+*.log
+*.pem
+*.pfx
+*.key
+.env
+.env.*
+raw/
+logs/
+local/
