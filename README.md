@@ -4,7 +4,7 @@
 
 Eine schlanke, vom ELIS-Webportal unabhängige öffentliche Statusanzeige. Ziel: Besucher können den laufenden Einsatzstatus abrufen, ohne die interne Schnittstelle öffentlich freizugeben oder das Alarmsystem von Besucherzahlen abhängig zu machen.
 
-**Produktiv:** [Live-Einsatzstatus](https://service.ff-kleinraming.at/einsatzstatus/index.html). Ausschließlich HTTPS; die explizite Datei `index.html` ist erforderlich, weil der Webbereich nicht aufgeführte Dateiendungen ablehnt. Die Verlinkung auf der TYPO3-Website ist ein eigener, redaktioneller Schritt.
+**Produktiv:** [Live-Einsatzstatus](https://service.ff-kleinraming.at/einsatzstatus/index.html). Ausschließlich HTTPS; die explizite Datei `index.html` ist erforderlich, weil der Webbereich nicht aufgeführte Dateiendungen ablehnt. Die Anzeige ist auf der [Startseite der Feuerwehr](https://www.ff-kleinraming.at/#c103227) direkt unterhalb des Sujetbereichs und vor „Aktuelles“ verlinkt.
 
 ## Architektur und Datenfluss
 
@@ -63,7 +63,7 @@ Nur von einer autorisierten administrativen Sitzung; niemals die allgemeine Powe
 6. `Get-ScheduledTaskInfo -TaskName 'ELIS Live Status - Refresh'` prüfen: `LastTaskResult` = 0, zeitnaher aktueller JSON-Zeitstempel. Frische Daten mindestens über zwei aufeinanderfolgende Ausführungen bestätigen. Genau vier Dateien: `index.html`, `status.css`, `status.js`, `status.json` (temporäre `.tmp` nur während atomarer Aktualisierung). ACLs überprüfen.
 7. `deploy/Publish-ElisStatus-Web.ps1` erhöht ausführen. Voraussetzung: erfolgreicher Aufgabenlauf, aktuelle gefilterte JSON-Ausgabe, ausschließlich erwartete Dateien und vorhandene HTTPS-Bindung. Das Skript konfiguriert **nur** `Default Web Site/einsatzstatus`: SSL erforderlich, kein Directory Browsing, Handler nur lesend, Dateiendungen nur `.html`, `.css`, `.js`, `.json`, kein Clientcache; erst danach eigener virtueller IIS-Ordner. Kein neuer Netzwerkport oder siteweites IIS-Rewrite.
 8. Browser und externe HTTPS-Prüfung: `index.html`, `status.css`, `status.js`, `status.json` = 200, HTTP ohne TLS = 403, Skripte/Fixtures/Web.config/temporäre Dateien = 404, bestehendes `/ELIS/` weiterhin 200. Dateihashes der drei statischen Assets mit Release vergleichen. Mehrere JSON-Zeitstempel im Abstand von etwa 30 Sekunden erfassen. Bei Fehler nicht verlinken; Ursache korrigieren oder den neuen Webpfad zurücknehmen.
-9. Redaktionslink auf `https://service.ff-kleinraming.at/einsatzstatus/index.html`. TYPO3-CSP erlaubt fremde iFrames/Connect-Ziele nur eingeschränkt; diese Schutzvorgabe nicht umgehen. Die Statusansicht ist mobilfreundlich und kann regulär per Link geöffnet werden.
+9. TYPO3 Seite 2975: Inhaltselement 103227, „Text & Medien“, heller Hintergrund, zentriert, Label „Aktuellen Einsatzstatus anzeigen“ mit rotem Standardbutton. Redaktionslink auf `https://service.ff-kleinraming.at/einsatzstatus/index.html`. TYPO3-CSP erlaubt fremde iFrames/Connect-Ziele nur eingeschränkt; diese Schutzvorgabe nicht umgehen. Die Statusansicht ist mobilfreundlich und kann regulär per Link geöffnet werden.
 
 ### HTTPS-Voraussetzung und Wartung
 
@@ -74,7 +74,7 @@ Am 31.12.2026 wurde das bestehende ELIS-Webportal über IIS mit Let's Encrypt ei
 * Echte lokale XML-Schnittstelle im manuell angelegten Testalarm und nach Ende: aktive Meldung bzw. leere Liste bestätigt. Keine Rohdaten im Repository.
 * V0.3: Windows PowerShell 5.1 und PowerShell 7.4.20 auf macOS: aktive/leere Liste, Originalstichwort und neuer benutzerdefinierter Begriff, Zeitformat, Fahrzeugfilter, Datenschutz, Mehrfachmeldungen, Tests/Übungen, ungültiges XML, XXE, Ausfall. Zweifaches atomisches Schreiben am Windows-Rechner: EXIT 0; allgemeine ExecutionPolicy blieb Restricted.
 * Windows-Aufgabe als Lokaler Dienst installiert; automatische Läufe erfolgreich, ACLs geprüft. Versetzte Trigger ab 08:00:00 und 08:00:30, Ergebnis 0 um 08:00:30.
-* IIS extern: HTTPS TLS geprüft, statische Dateien und JSON HTTP 200; unverschlüsselte Statusdatei HTTP 403, nicht zulässige Pfade HTTP 404, `/ELIS/` HTTPS 200. Externe JSON-Taktmessung: 08:01:31.786, 08:02:01.791, 08:02:31.775 MEZ; Intervalle 30,00 s und 29,98 s. Die drei statischen Dateihashes stimmen mit dem lokalen Stand überein.
+* IIS extern: HTTPS TLS geprüft, statische Dateien und JSON HTTP 200; unverschlüsselte Statusdatei HTTP 403, nicht zulässige Pfade HTTP 404, `/ELIS/` HTTPS 200. Externe JSON-Taktmessung: 08:01:31.786, 08:02:01.791, 08:02:31.775 MEZ; Intervalle 30,00 s und 29,98 s. Die drei statischen Dateihashes stimmen mit dem lokalen Stand überein. TYPO3-Link und Klick zur echten Statusseite bestätigt; Status „Kein Einsatz“ und echter Aktualisierungszeitpunkt angezeigt. Mobilprüfung 390 × 844: Kartenbreite 350 px, kein horizontaler Überlauf.
 
 ## Fehlerdiagnose / Rückbau
 
